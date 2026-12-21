@@ -1,91 +1,784 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="apple-touch-icon" href="favicon.png">
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#eef5f3">
-<title>Kế hoạch & theo dõi hằng ngày</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Daily Growth Tracker</title>
 <style>
-:root{--bg:#f4f7f8;--card:#fff;--ink:#202b38;--muted:#687789;--line:#e4eaee;--blue:#4266c9;--mint:#e6f5ef;--lav:#edf0ff;--gold:#fff5df;--shadow:0 5px 20px #26364b0b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:24px 16px 18px;background:linear-gradient(125deg,#eaf0ff,#e7f7ef)}.wrap,main{max-width:980px;margin:auto}main{padding:14px}.sub,.muted,.small{color:var(--muted)}.sub{margin:4px 0 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}.stat b{display:block;font-size:21px}.stat span{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:7px;overflow-x:auto;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:4}.tabs button,.daybtn,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 13px;font:inherit;font-weight:650;white-space:nowrap;cursor:pointer}.tabs button.active,.daybtn.active,.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.panel{display:none}.panel.active{display:block}.card{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}h1{font-size:clamp(25px,5vw,34px);margin:0}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:0 0 8px}.daybar,.actions{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px}.schedule-row{display:grid;grid-template-columns:105px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.schedule-row:last-child{border:0}.time{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}.task{font-weight:600}.detail{font-size:13px;color:var(--muted)}.note{background:var(--gold);border:1px solid #f2e5c6;padding:11px;border-radius:12px;font-size:13px}.pill{display:inline-block;background:var(--lav);padding:3px 8px;border-radius:99px;font-size:12px;margin:2px}.field{display:grid;gap:5px;margin:10px 0}.field input,.field textarea,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit}.field textarea{min-height:80px;resize:vertical}.checkrow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue);flex:0 0 auto}.progress{height:9px;background:#edf0f4;border-radius:99px;overflow:hidden;margin:10px 0}.progress>div{height:100%;background:var(--blue);width:0}.btn{border-radius:10px}.small{font-size:12px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:390px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{font-size:12px;color:var(--muted)}footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
-@media(max-width:650px){main{padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.schedule-row{grid-template-columns:88px 1fr}.tabs{margin:0 -10px;padding:10px;top:0}.stat b{font-size:19px}}
+:root {
+  --bg:#eef5f3;
+  --card:#ffffff;
+  --ink:#263b38;
+  --muted:#7b918c;
+  --green:#6c9b8b;
+  --green-dark:#477969;
+  --soft:#e2eee9;
+  --line:#e6eeea;
+  --peach:#f8e9df;
+  --shadow:0 8px 24px rgba(54,91,78,.07);
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.5;
+}
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+.app {
+  width:min(760px,100%);
+  margin:auto;
+  padding:24px 17px 50px;
+}
+header {padding:12px 3px 20px}
+.eyebrow {
+  color:var(--green-dark);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+h1 {
+  font-size:29px;
+  line-height:1.2;
+  margin:8px 0 7px;
+  letter-spacing:-.8px;
+}
+.subtitle {color:var(--muted);font-size:13px}
+.hero {
+  background:linear-gradient(130deg,#dcece5,#f4eee5);
+  border-radius:22px;
+  padding:20px;
+  margin:8px 0 20px;
+}
+.hero-label {font-size:12px;color:#54776b;font-weight:700}
+.hero-number {font-size:34px;font-weight:850;letter-spacing:-1px;margin:5px 0}
+.hero-note {font-size:12px;color:#668078}
+.tabs {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin:18px 0;
+  position:sticky;
+  top:0;
+  z-index:5;
+  background:var(--bg);
+  padding:8px 0;
+}
+.tab {
+  border:0;
+  background:#fff;
+  color:var(--muted);
+  padding:11px 4px;
+  border-radius:13px;
+  font-size:11px;
+  font-weight:750;
+  box-shadow:0 3px 10px rgba(0,0,0,.025);
+}
+.tab.active {background:var(--green-dark);color:white}
+.panel {display:none}
+.panel.active {display:block}
+.section-title {
+  font-size:19px;
+  margin:10px 0 5px;
+  letter-spacing:-.3px;
+}
+.section-desc {font-size:12px;color:var(--muted);margin-bottom:15px}
+.card {
+  background:var(--card);
+  border:1px solid rgba(220,233,226,.8);
+  border-radius:18px;
+  padding:17px;
+  margin:12px 0;
+  box-shadow:var(--shadow);
+}
+.card h3 {font-size:14px;margin:0 0 9px}
+.day-picker {
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:5px;
+  margin:15px 0;
+}
+.day-btn {
+  border:1px solid var(--line);
+  background:white;
+  border-radius:12px;
+  padding:10px 0;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:750;
+}
+.day-btn.active {background:var(--green-dark);color:white;border-color:var(--green-dark)}
+.day-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.day-heading h3 {font-size:17px;margin:0}
+.day-tag {
+  font-size:10px;
+  color:var(--green-dark);
+  background:var(--soft);
+  border-radius:30px;
+  padding:5px 9px;
+  font-weight:750;
+}
+.schedule-list {margin-top:13px}
+.slot {
+  display:grid;
+  grid-template-columns:94px 1fr;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+}
+.slot:last-child {border-bottom:0}
+.slot-time {font-size:11px;color:var(--green-dark);font-weight:800;padding-top:2px}
+.slot-task {font-size:13px;font-weight:650}
+.slot-note {font-size:11px;color:var(--muted);margin-top:2px}
+.slot.rest .slot-task {color:#7c8d87}
+.slot.special .slot-task {color:#477969}
+.notice {
+  background:#f5f8f5;
+  border-radius:13px;
+  padding:12px;
+  font-size:12px;
+  color:#657d74;
+  margin-top:12px;
+}
+.progress-wrap {
+  height:9px;
+  background:#edf2ef;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0 5px;
+}
+.progress {
+  height:100%;
+  width:0;
+  background:var(--green);
+  border-radius:20px;
+  transition:width .2s;
+}
+.progress-label {font-size:11px;color:var(--muted)}
+.check-row {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 0;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.check-row:last-child {border-bottom:0}
+input[type=checkbox] {
+  width:18px;height:18px;
+  accent-color:var(--green-dark);
+  flex-shrink:0;
+}
+.field {margin:13px 0}
+.field label {display:block;font-size:12px;font-weight:750;margin-bottom:6px}
+.field input,.field textarea {
+  width:100%;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:#fbfdfb;
+  padding:11px 12px;
+  color:var(--ink);
+  outline:none;
+}
+.field textarea {min-height:75px;resize:vertical}
+.btn {
+  border:0;
+  border-radius:12px;
+  background:var(--green-dark);
+  color:white;
+  padding:11px 15px;
+  font-size:12px;
+  font-weight:750;
+}
+.btn.secondary {background:var(--soft);color:var(--green-dark)}
+.btn.danger {background:#f8e9e5;color:#a45c4b}
+.btn-row {display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.stat-grid {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat {
+  background:#f5f8f5;
+  border-radius:14px;
+  padding:13px;
+}
+.stat small {display:block;color:var(--muted);font-size:11px}
+.stat strong {font-size:21px}
+.history-item {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:12px 0;border-bottom:1px solid var(--line);
+}
+.history-item:last-child {border:0}
+.history-date {font-size:11px;color:var(--muted)}
+.history-height {font-size:15px;font-weight:800}
+.delete-btn {
+  border:0;background:#f8e9e5;color:#a45c4b;
+  border-radius:9px;padding:6px 9px;font-size:11px;
+}
+.rule {
+  padding:12px 0;border-bottom:1px solid var(--line);
+}
+.rule:last-child {border:0}
+.rule strong {font-size:13px}
+.rule p {font-size:12px;color:var(--muted);margin:4px 0 0}
+.goal {
+  background:linear-gradient(135deg,#e4efe8,#f8eee5);
+  border-radius:17px;padding:17px;margin-top:13px;
+}
+.goal h3 {margin:0 0 7px}
+.goal p {font-size:12px;color:#617970;margin:5px 0}
+footer {text-align:center;color:#91a49d;font-size:10px;padding:25px 0 5px}
+.empty {font-size:12px;color:var(--muted);padding:12px 0}
+@media(max-width:380px) {
+  .tab {font-size:10px}
+  .slot {grid-template-columns:82px 1fr}
+  .app {padding-left:12px;padding-right:12px}
+}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>🌱 Kế hoạch & theo dõi</h1><p class="sub">Học tập · thể thao · nghỉ ngơi · theo dõi hằng ngày</p>
-<div class="stats">
-<div class="stat"><b>8–10 giờ</b><span>Ngủ mỗi đêm</span></div>
-<div class="stat"><b>3 bữa</b><span>Dinh dưỡng đều đặn</span></div>
-<div class="stat"><b>Mỗi ngày</b><span>Theo dõi thói quen</span></div>
-<div class="stat"><b>Định kỳ</b><span>Ghi nhận chiều cao</span></div>
-</div></div></header>
-<main>
-<nav class="tabs" aria-label="Các mục">
-<button type="button" class="active" data-tab="week">Thời khóa biểu</button>
-<button type="button" data-tab="daily">Theo dõi hằng ngày</button>
-<button type="button" data-tab="growth">Chiều cao</button>
-<button type="button" data-tab="rules">Nguyên tắc</button>
-</nav>
-<section id="week" class="panel active">
-<div class="grid">
-<div class="card"><h2>📚 Kế hoạch học tập</h2><p>Ghi 1–3 việc học quan trọng nhất mỗi ngày. Chia bài thành phiên vừa sức và dành thời gian nghỉ giữa các phiên.</p></div>
-<div class="card"><h2>🏃 Vận động</h2><p>Duy trì hoạt động thể chất yêu thích theo sức khỏe và lịch cá nhân. Xen kẽ ngày vận động và thời gian phục hồi.</p></div>
-<div class="card"><h2>🌙 Nghỉ ngơi</h2><p>Ưu tiên ngủ đủ 8–10 giờ mỗi đêm, giữ giờ ngủ tương đối ổn định và không thức khuya để học bù.</p></div>
-<div class="card"><h2>📱 Thời gian cá nhân</h2><p>Sắp xếp thời gian giải trí và sử dụng thiết bị hợp lý, tránh để màn hình lấn vào giờ ngủ.</p></div>
-<div class="card full"><h2>🗓️ Mẹo lập kế hoạch tuần</h2><p>Đầu tuần, ghi lịch học và hoạt động của riêng mình trên giấy hoặc lịch cá nhân. Không cần công khai lịch sinh hoạt chi tiết trên website.</p></div>
-</div></section>
-<section id="daily" class="panel">
-<div class="grid">
-<div class="card"><h2>📅 Nhật ký hôm nay</h2><div class="field"><label for="logdate">Ngày theo dõi</label><input id="logdate" type="date"></div><p class="muted">Mỗi ngày có checklist riêng. Chọn ngày cũ để xem hoặc cập nhật lại.</p><div class="progress"><div id="progressbar"></div></div><p class="small" id="progresslabel"></p><div id="dailychecks"></div></div>
-<div class="card"><h2>📝 Ghi chú trong ngày</h2>
-<div class="field"><label for="sleep">Giờ ngủ đêm trước / giờ thức dậy</label><input id="sleep" type="text" placeholder="Ví dụ: 21:30 / 06:15"></div>
-<div class="field"><label for="meals">Ăn uống (3 bữa chính)</label><textarea id="meals" placeholder="Sáng: ...&#10;Trưa: ...&#10;Tối: ..."></textarea></div>
-<div class="field"><label for="study">Bài tập đã làm / cần làm tiếp</label><textarea id="study" placeholder="Môn học, bài tập, deadline..."></textarea></div>
-<div class="field"><label for="sport">Vận động hôm nay</label><input id="sport" type="text" placeholder="Ví dụ: bóng chuyền 30 phút"></div>
-<div class="field"><label for="mood">Năng lượng / cảm nhận</label><select id="mood"><option value="">Chọn...</option><option>Rất ổn</option><option>Ổn</option><option>Hơi mệt</option><option>Cần nghỉ ngơi thêm</option></select></div>
-<div class="field"><label for="notes">Ghi chú khác</label><textarea id="notes" placeholder="Điều cần nhớ cho ngày mai..."></textarea></div>
-<button type="button" class="btn primary" id="saveDaily">Lưu nhật ký ngày này</button><span class="small" id="savedmsg" aria-live="polite"></span>
-</div>
-<div class="card full"><h3>🗓️ Nhật ký đã lưu</h3><div id="dailyhistory" class="small">Chưa có nhật ký nào.</div></div>
-</div></section>
-<section id="growth" class="panel"><div class="grid">
-<div class="card"><h2>📏 Ghi nhận chiều cao</h2><p class="muted">Đo khoảng 2–3 tháng một lần, cùng cách đo và gần cùng thời điểm trong ngày.</p>
-<div class="field"><label for="heightdate">Ngày đo</label><input id="heightdate" type="date"></div><div class="field"><label for="height">Chiều cao (cm)</label><input id="height" type="number" min="100" max="220" step=".1" placeholder="171.0"></div><button type="button" class="btn primary" id="saveheight">Lưu lần đo</button><p class="small" id="heightmsg"></p></div>
+<div class="app">
+<header>
+  <div class="eyebrow">YOUR PERSONAL ROUTINE</div>
+  <h1>Daily Growth Tracker 🌱</h1>
+  <div class="subtitle">một ngày tốt hơn, từng chút một.</div>
+</header>
 
-<div class="card full"><h3>Lịch sử đo</h3><div id="heighthistory" class="small">Chưa có lần đo nào.</div></div>
-</div></section>
-<section id="rules" class="panel"><div class="grid">
-<div class="card"><h2>🌙 Giấc ngủ</h2><p>Tuổi 13–17 thường cần 8–10 giờ ngủ mỗi ngày. Giữ giờ ngủ tương đối ổn định, không cắt ngủ để học bù.</p></div>
-<div class="card"><h2>🥗 Dinh dưỡng</h2><p>Ăn đủ và đa dạng, không bỏ bữa. Ưu tiên nguồn đạm, canxi và vitamin D từ thực phẩm. Không tự ý dùng thuốc hay thực phẩm bổ sung để tăng chiều cao.</p></div>
-<div class="card"><h2>🏐 Vận động</h2><p>Duy trì bóng chuyền và bóng rổ theo sức, xen kẽ thời gian phục hồi. Thể thao tốt cho sức khỏe nhưng không bảo đảm xương dài thêm.</p></div>
-<div class="card"><h2>📈 Theo dõi</h2><p>Ghi chiều cao định kỳ, không cần đo mỗi ngày. Đánh giá tốc độ tăng trưởng qua nhiều lần đo và trao đổi với bác sĩ nếu cần.</p></div>
-<div class="card full"><h2>Mục tiêu 175 cm+</h2><p>Từ 171 cm lên 175 cm cần thêm khoảng 4 cm. Đây là mục tiêu hướng tới, không phải kết quả có thể cam kết. Kế hoạch tập trung hỗ trợ sức khỏe và tiềm năng phát triển tự nhiên.</p></div>
-</div></section>
-</main><footer>Website tĩnh. Nhật ký và các lần đo được lưu cục bộ trong trình duyệt trên thiết bị này. Hãy xuất bản sao lưu định kỳ để tránh mất dữ liệu.</footer>
+<div class="hero">
+  <div class="hero-label">YOUR LONG-TERM GOAL</div>
+  <div class="hero-number">175 cm+</div>
+  <div class="hero-note">tập trung vào sức khỏe, giấc ngủ và sự phát triển tự nhiên.</div>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="week">Thời khóa biểu</button>
+  <button class="tab" data-tab="daily">Hằng ngày</button>
+  <button class="tab" data-tab="height">Chiều cao</button>
+  <button class="tab" data-tab="rules">Nguyên tắc</button>
+</nav>
+
+<!-- THỜI KHÓA BIỂU -->
+<section class="panel active" id="week">
+  <h2 class="section-title">thời khóa biểu tuần</h2>
+  <div class="section-desc">chọn một ngày để xem toàn bộ lịch học, tự học và hoạt động.</div>
+  <div class="day-picker" id="dayPicker"></div>
+  <div class="card">
+    <div class="day-heading">
+      <h3 id="selectedDayTitle">Thứ hai</h3>
+      <span class="day-tag" id="selectedDayTag">SCHOOL DAY</span>
+    </div>
+    <div class="schedule-list" id="scheduleList"></div>
+    <div class="notice" id="dayNotice"></div>
+  </div>
+  <div class="card">
+    <h3>một vài lưu ý trong tuần</h3>
+    <div class="rule">
+      <strong>🏀 vận động</strong>
+      <p>thứ 2 có thể dục/bóng chuyền, thứ 3 có bóng chuyền, thứ 5 chơi bóng rổ.</p>
+    </div>
+    <div class="rule">
+      <strong>📚 học thêm</strong>
+      <p>thứ 2 và thứ 7 học IELTS, thứ 4 học Lý, thứ 5 học Hóa, thứ 6 học Toán.</p>
+    </div>
+    <div class="rule">
+      <strong>🌿 thời gian nghỉ</strong>
+      <p>các khoảng nghỉ được giữ lại để ăn uống, di chuyển và thư giãn. không cần học kín mọi giờ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKER HẰNG NGÀY -->
+<section class="panel" id="daily">
+  <h2 class="section-title">daily check-in</h2>
+  <div class="section-desc">đánh dấu những việc đã hoàn thành trong ngày.</div>
+  <div class="card">
+    <div class="field">
+      <label for="dailyDate">ngày theo dõi</label>
+      <input type="date" id="dailyDate">
+    </div>
+    <h3>thói quen hôm nay</h3>
+    <div class="progress-wrap"><div class="progress" id="dailyProgress"></div></div>
+    <div class="progress-label" id="progressLabel">0/7 hoàn thành</div>
+    <div id="habitList">
+      <label class="check-row"><input type="checkbox" data-habit="sleep"> ngủ đủ và đúng giờ</label>
+      <label class="check-row"><input type="checkbox" data-habit="breakfast"> ăn sáng đầy đủ</label>
+      <label class="check-row"><input type="checkbox" data-habit="nutrition"> ăn uống cân bằng</label>
+      <label class="check-row"><input type="checkbox" data-habit="water"> uống đủ nước trong ngày</label>
+      <label class="check-row"><input type="checkbox" data-habit="exercise"> vận động phù hợp</label>
+      <label class="check-row"><input type="checkbox" data-habit="study"> hoàn thành việc học</label>
+      <label class="check-row"><input type="checkbox" data-habit="relax"> có thời gian thư giãn</label>
+    </div>
+  </div>
+  <div class="card">
+    <h3>ghi chú trong ngày</h3>
+    <div class="field">
+      <label for="sleepNote">giờ ngủ / giờ thức</label>
+      <input id="sleepNote" placeholder="ví dụ: 22:00 - 06:15">
+    </div>
+    <div class="field">
+      <label for="mealNote">ăn uống</label>
+      <textarea id="mealNote" placeholder="hôm nay đã ăn những gì?"></textarea>
+    </div>
+    <div class="field">
+      <label for="studyNote">học tập</label>
+      <textarea id="studyNote" placeholder="môn đã học, bài tập đã hoàn thành..."></textarea>
+    </div>
+    <div class="field">
+      <label for="sportNote">vận động / thể thao</label>
+      <input id="sportNote" placeholder="ví dụ: bóng rổ 2 tiếng">
+    </div>
+    <div class="field">
+      <label for="moodNote">tâm trạng hôm nay</label>
+      <input id="moodNote" placeholder="hôm nay e cảm thấy thế nào?">
+    </div>
+    <div class="field">
+      <label for="extraNote">ghi chú khác</label>
+      <textarea id="extraNote" placeholder="điều muốn ghi lại..."></textarea>
+    </div>
+    <button class="btn" id="saveDaily">lưu nhật ký</button>
+    <span id="dailySaved" class="progress-label" style="margin-left:9px"></span>
+  </div>
+</section>
+
+<!-- CHIỀU CAO -->
+<section class="panel" id="height">
+  <h2 class="section-title">height tracker</h2>
+  <div class="section-desc">ghi lại số đo theo thời gian, không cần đo quá thường xuyên.</div>
+  <div class="card">
+    <div class="stat-grid">
+      <div class="stat">
+        <small>lần đo gần nhất</small>
+        <strong id="latestHeight">-- cm</strong>
+      </div>
+      <div class="stat">
+        <small>mục tiêu cá nhân</small>
+        <strong>175 cm</strong>
+      </div>
+    </div>
+    <div class="field">
+      <label for="heightDate">ngày đo</label>
+      <input type="date" id="heightDate">
+    </div>
+    <div class="field">
+      <label for="heightValue">chiều cao (cm)</label>
+      <input type="number" id="heightValue" min="50" max="230" step="0.1" placeholder="ví dụ: 171">
+    </div>
+    <button class="btn" id="saveHeight">lưu số đo</button>
+  </div>
+  <div class="card">
+    <h3>lịch sử chiều cao</h3>
+    <div id="heightHistory" class="empty">chưa có dữ liệu. hãy thêm lần đo đầu tiên nhé.</div>
+  </div>
+  <div class="goal">
+    <h3>🎯 mục tiêu 175 cm+</h3>
+    <p>mục tiêu này là định hướng cá nhân, không phải kết quả có thể đảm bảo.</p>
+    <p>chiều cao chịu ảnh hưởng của di truyền, giai đoạn phát triển, dinh dưỡng, giấc ngủ và nhiều yếu tố khác.</p>
+    <p>hãy theo dõi xu hướng trong thời gian dài thay vì lo lắng về từng lần đo.</p>
+  </div>
+</section>
+
+<!-- NGUYÊN TẮC -->
+<section class="panel" id="rules">
+  <h2 class="section-title">nguyên tắc phát triển</h2>
+  <div class="section-desc">duy trì những thói quen tốt, không cần ép bản thân hoàn hảo mỗi ngày.</div>
+  <div class="card">
+    <div class="rule">
+      <strong>🌙 1. giấc ngủ</strong>
+      <p>cố gắng ngủ đều đặn và đủ 8–10 tiếng mỗi đêm. hạn chế thức khuya kéo dài.</p>
+    </div>
+    <div class="rule">
+      <strong>🥗 2. dinh dưỡng</strong>
+      <p>ăn đa dạng các nhóm thực phẩm, có đủ đạm, rau quả, tinh bột, chất béo lành mạnh và thực phẩm giàu canxi.</p>
+    </div>
+    <div class="rule">
+      <strong>🏃 3. vận động</strong>
+      <p>duy trì thể thao phù hợp như bóng rổ, đi bộ, đạp xe hoặc các hoạt động mình yêu thích. dành thời gian nghỉ khi mệt.</p>
+    </div>
+    <div class="rule">
+      <strong>☀️ 4. sinh hoạt</strong>
+      <p>giữ lịch sinh hoạt ổn định, có thời gian ngoài trời và tránh ngồi liên tục quá lâu.</p>
+    </div>
+    <div class="rule">
+      <strong>📏 5. theo dõi</strong>
+      <p>đo chiều cao khoảng mỗi 1–3 tháng, cùng điều kiện đo để dễ so sánh. không cần đo mỗi ngày.</p>
+    </div>
+    <div class="rule">
+      <strong>🧠 6. tinh thần</strong>
+      <p>đừng biến mục tiêu thành áp lực. nghỉ ngơi và học tập cân bằng cũng quan trọng.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>sao lưu dữ liệu</h3>
+    <p class="section-desc">xuất nhật ký và lịch sử đo ra một tệp để lưu lại hoặc chuyển sang thiết bị khác.</p>
+    <div class="btn-row">
+      <button class="btn" id="exportData">xuất dữ liệu</button>
+      <button class="btn secondary" id="importButton">khôi phục dữ liệu</button>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+    </div>
+    <div class="notice">dữ liệu tracker được lưu trong trình duyệt trên thiết bị này. GitHub Pages lưu phần website, không tự đồng bộ nhật ký giữa các thiết bị. hãy xuất bản sao lưu định kỳ.</div>
+  </div>
+</section>
+
+<footer>made for your everyday progress · 2026</footer>
+</div>
+
 <script>
-(function(){
-'use strict';
-const $=id=>document.getElementById(id);
-const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-const safeRead=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch(e){return def}};
-const safeWrite=(key,val)=>{try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){return false}};
-document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===btn.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})}));
-const habitList=['Ngủ đủ 8–10 tiếng','Ăn đủ 3 bữa chính','Uống nước đều trong ngày','Hoàn thành việc học ưu tiên','Vận động theo lịch, không cố quá sức','Có thời gian nghỉ ngơi','Giảm dùng màn hình trước giờ ngủ'];
-let dailyStore=safeRead('plan-daily-v2',{});
-const fields=['sleep','meals','study','sport','mood','notes'];
-function getDay(){return $('logdate').value||today()}
-function renderDaily(){const d=getDay(),entry=dailyStore[d]||{checks:{},fields:{}};$('dailychecks').replaceChildren();habitList.forEach((label,i)=>{const row=document.createElement('label');row.className='checkrow';const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!entry.checks[i];cb.addEventListener('change',()=>{entry.checks[i]=cb.checked;dailyStore[d]=entry;safeWrite('plan-daily-v2',dailyStore);updateDailyProgress(entry)});const span=document.createElement('span');span.textContent=label;row.append(cb,span);$('dailychecks').append(row)});fields.forEach(id=>{$(id).value=entry.fields[id]||''});updateDailyProgress(entry);renderDailyHistory()}
-function updateDailyProgress(entry){const n=habitList.filter((_,i)=>entry.checks[i]).length;$('progressbar').style.width=(n/habitList.length*100)+'%';$('progresslabel').textContent=`Checklist hoàn thành: ${n}/${habitList.length}`}
-function saveDaily(){const d=getDay(),entry=dailyStore[d]||{checks:{},fields:{}};fields.forEach(id=>entry.fields[id]=$(id).value);dailyStore[d]=entry;const ok=safeWrite('plan-daily-v2',dailyStore);$('savedmsg').textContent=ok?' · Đã lưu!':' · Không lưu được, hãy xuất bản sao lưu.';renderDailyHistory()}
-function renderDailyHistory(){const root=$('dailyhistory');root.replaceChildren();const dates=Object.keys(dailyStore).sort().reverse();if(!dates.length){root.textContent='Chưa có nhật ký nào.';return}dates.slice(0,30).forEach(d=>{const b=document.createElement('button');b.type='button';b.className='btn';b.style.margin='3px';b.textContent=d;b.addEventListener('click',()=>{$('logdate').value=d;renderDaily()});root.append(b)})}
-$('logdate').value=today();$('logdate').addEventListener('change',renderDaily);fields.forEach(id=>$(id).addEventListener('change',saveDaily));$('saveDaily').addEventListener('click',saveDaily);renderDaily();
-let heights=safeRead('plan-heights-v2',[]);
-$('heightdate').value=today();
-function renderHeights(){const root=$('heighthistory');root.replaceChildren();if(!heights.length){root.textContent='Chưa có lần đo nào.';return}const table=document.createElement('table');const head=document.createElement('tr');['Ngày','Chiều cao',''].forEach(x=>{const th=document.createElement('th');th.textContent=x;head.append(th)});table.append(head);heights.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(r=>{const tr=document.createElement('tr');[r.date,r.height+' cm'].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.append(td)});const td=document.createElement('td'),del=document.createElement('button');del.className='btn';del.type='button';del.textContent='Xóa';del.addEventListener('click',()=>{heights=heights.filter(x=>x.id!==r.id);safeWrite('plan-heights-v2',heights);renderHeights()});td.append(del);tr.append(td);table.append(tr)});const wrap=document.createElement('div');wrap.className='tablewrap';wrap.append(table);root.append(wrap)}
-$('saveheight').addEventListener('click',()=>{const date=$('heightdate').value,h=Number($('height').value);if(!date||!Number.isFinite(h)||h<100||h>220){$('heightmsg').textContent='Nhập ngày và chiều cao hợp lệ nhé.';return}heights.push({id:Date.now().toString(),date,height:h.toFixed(1)});safeWrite('plan-heights-v2',heights);$('height').value='';$('heightmsg').textContent='Đã lưu lần đo.';renderHeights()});renderHeights();
-})();
+const STORAGE_DAILY = "plan-daily-v2";
+const STORAGE_HEIGHT = "plan-heights-v2";
+
+const days = [
+  {id:"mon",short:"T2",name:"Thứ hai",tag:"SCHOOL + IELTS",notice:"ngày có thể dục/bóng chuyền và IELTS buổi tối. tranh thủ nghỉ giữa các buổi học.",slots:[
+    ["06:00–07:00","thức dậy, vệ sinh, ăn sáng",""],
+    ["07:15–08:50","thể dục / bóng chuyền","vận động ở trường"],
+    ["08:50–09:10","giải lao","nghỉ, uống nước"],
+    ["09:10–11:30","thời gian trống / tự học","ôn bài hoặc hoàn thành bài tập nếu phù hợp"],
+    ["11:30–12:15","ăn trưa và nghỉ ngơi",""],
+    ["12:45–13:30","Ngữ văn","tiết học ở trường"],
+    ["13:35–14:20","Ngữ văn","tiết học ở trường"],
+    ["14:25–15:10","Tin học","tiết học ở trường"],
+    ["15:10–15:30","giải lao",""],
+    ["15:30–16:15","Hóa học","tiết học ở trường"],
+    ["16:20–17:05","Hoạt động trải nghiệm","tiết học ở trường"],
+    ["17:05–17:50","di chuyển và nghỉ ngơi",""],
+    ["18:10–20:10","IELTS","học thêm"],
+    ["20:25–20:50","ăn tối",""],
+    ["20:50–21:15","vệ sinh, chuẩn bị đi ngủ","ưu tiên thư giãn"]
+  ]},
+  {id:"tue",short:"T3",name:"Thứ ba",tag:"SCHOOL + VOLLEYBALL",notice:"có bóng chuyền sau giờ học. buổi tối ưu tiên hoàn thành bài tập trên lớp.",slots:[
+    ["06:15–07:00","thức dậy và ăn sáng",""],
+    ["07:00–08:30","tự học Toán",""],
+    ["08:45–10:00","IELTS",""],
+    ["10:00–11:00","bài tập Anh / Hóa / Văn","chọn bài cần ưu tiên"],
+    ["11:00–12:15","ăn trưa và nghỉ ngơi",""],
+    ["12:45–13:30","Tiếng Anh","tiết học ở trường"],
+    ["13:35–14:20","Công nghệ","tiết học ở trường"],
+    ["14:25–15:10","Hóa học","tiết học ở trường"],
+    ["15:10–15:30","giải lao",""],
+    ["15:30–16:15","Ngữ văn","tiết học ở trường"],
+    ["16:20–17:05","Chuyên đề Ngữ văn","tiết học ở trường"],
+    ["17:05–17:30","bóng chuyền",""],
+    ["17:30–18:45","về nhà, tắm và ăn tối",""],
+    ["18:45–20:15","bài tập trên lớp",""],
+    ["20:15–20:50","iPad / thư giãn",""]
+  ]},
+  {id:"wed",short:"T4",name:"Thứ tư",tag:"SCHOOL + PHYSICS",notice:"khoảng trống 10:05–11:35 ở trường có thể dùng để ôn Hóa, IELTS hoặc xử lý bài tập.",slots:[
+    ["06:15–07:00","thức dậy và ăn sáng",""],
+    ["07:15–08:00","Giáo dục quốc phòng","tiết học ở trường"],
+    ["08:05–08:50","Chuyên đề Hóa học","tiết học ở trường"],
+    ["08:50–09:10","giải lao",""],
+    ["09:10–09:55","Vật lý","tiết học ở trường"],
+    ["10:05–11:35","tự học tại trường","Hóa / IELTS / bài tập"],
+    ["11:35–12:15","ăn trưa và nghỉ ngơi",""],
+    ["12:45–13:30","Toán","tiết học ở trường"],
+    ["13:35–14:20","Toán","tiết học ở trường"],
+    ["14:25–15:10","Tiếng Anh","tiết học ở trường"],
+    ["15:10–15:25","di chuyển",""],
+    ["15:30–17:30","học thêm Vật lý",""],
+    ["17:30–18:45","về nhà, tắm và ăn tối",""],
+    ["18:45–19:45","bài tập Vật lý",""],
+    ["19:45–20:15","Toán / Tiếng Anh","ôn nhẹ"],
+    ["20:15–20:50","iPad / thư giãn",""]
+  ]},
+  {id:"thu",short:"T5",name:"Thứ năm",tag:"CHEMISTRY + BASKETBALL",notice:"buổi sáng học thêm Hóa, chiều học ở trường và chơi bóng rổ. tối chỉ ôn nhẹ nếu còn sức.",slots:[
+    ["06:15–07:00","thức dậy và ăn sáng",""],
+    ["07:00–07:15","di chuyển",""],
+    ["07:30–09:30","học thêm Hóa học",""],
+    ["09:30–09:45","về nhà",""],
+    ["09:45–10:45","bài tập Hóa học",""],
+    ["10:45–11:30","nghỉ ngơi và chuẩn bị",""],
+    ["11:30–12:15","ăn trưa và nghỉ ngơi",""],
+    ["12:45–13:30","Vật lý","tiết học ở trường"],
+    ["13:35–14:20","Tiếng Anh","tiết học ở trường"],
+    ["14:25–15:10","Lịch sử","tiết học ở trường"],
+    ["15:10–15:30","giải lao",""],
+    ["15:30–16:15","Toán","tiết học ở trường"],
+    ["16:20–17:05","Toán","tiết học ở trường"],
+    ["17:05–17:30","di chuyển / chuẩn bị",""],
+    ["17:30–19:30","bóng rổ 🏀",""],
+    ["19:30–20:15","về nhà và ăn tối",""],
+    ["20:15–20:45","ôn Hóa nhẹ nếu còn sức","không cần cố học khi quá mệt"]
+  ]},
+  {id:"fri",short:"T6",name:"Thứ sáu",tag:"MATH + SCHOOL",notice:"thứ 6 kết thúc ở tiết 4 lúc 16:15. không xếp thêm tiết 5. về nhà nghỉ ngơi sau giờ học.",slots:[
+    ["06:15–07:00","thức dậy và ăn sáng",""],
+    ["07:00–07:15","di chuyển",""],
+    ["07:30–09:30","học thêm Toán",""],
+    ["09:30–09:45","về nhà",""],
+    ["09:45–10:45","bài tập Toán",""],
+    ["10:45–11:30","nghỉ ngơi và chuẩn bị",""],
+    ["11:30–12:15","ăn trưa và nghỉ ngơi",""],
+    ["12:45–13:30","ATC","tiết học ở trường"],
+    ["13:35–14:20","Công nghệ","tiết học ở trường"],
+    ["14:25–15:10","Tin học","tiết học ở trường"],
+    ["15:10–15:30","giải lao",""],
+    ["15:30–16:15","Hoạt động trải nghiệm","tiết 4, kết thúc buổi học"],
+    ["16:30–17:15","về nhà, nghỉ ngơi và tắm",""],
+    ["17:15–18:00","ăn tối",""],
+    ["18:00–19:15","bài tập ở nhà",""],
+    ["19:15–20:00","iPad / thư giãn",""]
+  ]},
+  {id:"sat",short:"T7",name:"Thứ bảy",tag:"IELTS DAY",notice:"dành thời gian cho IELTS và các môn cần củng cố. buổi tối để thư giãn.",slots:[
+    ["06:30–07:15","thức dậy và ăn sáng",""],
+    ["07:15–08:45","bài tập IELTS",""],
+    ["09:00–10:30","Toán / Vật lý",""],
+    ["10:30–11:30","bài tập các môn khác",""],
+    ["11:30–13:00","ăn trưa và nghỉ ngơi",""],
+    ["13:00–14:00","iPad / nghỉ ngơi",""],
+    ["14:00–15:00","ôn tập và chuẩn bị IELTS",""],
+    ["15:45–16:15","ăn nhẹ và chuẩn bị",""],
+    ["16:30–18:30","học thêm IELTS",""],
+    ["18:45–20:30","ăn tối và thư giãn",""]
+  ]},
+  {id:"sun",short:"CN",name:"Chủ nhật",tag:"RESET DAY",notice:"ngày tổng kết tuần. hoàn thành việc còn dang dở và chuẩn bị nhẹ nhàng cho tuần mới.",slots:[
+    ["06:30–07:15","thức dậy và ăn sáng",""],
+    ["07:15–08:15","Toán",""],
+    ["08:15–09:15","IELTS",""],
+    ["09:30–10:30","Vật lý",""],
+    ["10:30–11:30","Hóa học",""],
+    ["11:30–13:00","ăn trưa và nghỉ ngơi",""],
+    ["13:00–14:30","iPad / thời gian tự do",""],
+    ["14:30–15:15","đi bộ / vận động nhẹ",""],
+    ["15:15–16:30","bài tập còn lại và chuẩn bị tuần mới",""],
+    ["17:30–18:15","ăn tối",""],
+    ["18:15–19:00","kiểm tra deadline, soạn cặp",""],
+    ["19:00–20:15","giải trí",""]
+  ]}
+];
+
+let selectedDay = days[(new Date().getDay()+6)%7].id;
+
+function renderSchedule() {
+  const picker = document.getElementById("dayPicker");
+  picker.innerHTML = "";
+  days.forEach(day => {
+    const b = document.createElement("button");
+    b.className = "day-btn" + (day.id===selectedDay ? " active":"");
+    b.textContent = day.short;
+    b.addEventListener("click", () => {
+      selectedDay = day.id;
+      renderSchedule();
+    });
+    picker.appendChild(b);
+  });
+  const day = days.find(d=>d.id===selectedDay);
+  document.getElementById("selectedDayTitle").textContent = day.name;
+  document.getElementById("selectedDayTag").textContent = day.tag;
+  document.getElementById("dayNotice").textContent = "💡 " + day.notice;
+  const list = document.getElementById("scheduleList");
+  list.innerHTML = "";
+  day.slots.forEach(slot => {
+    const row = document.createElement("div");
+    const task = slot[1].toLowerCase();
+    const isRest = /nghỉ|giải lao|thư giãn|iPad|ăn tối|ăn trưa|ăn sáng|về nhà|di chuyển|chuẩn bị/.test(task);
+    const isSpecial = /bóng rổ|bóng chuyền|IELTS|học thêm/.test(task);
+    row.className = "slot" + (isRest?" rest":"") + (isSpecial?" special":"");
+    const time = document.createElement("div");
+    time.className = "slot-time";
+    time.textContent = slot[0];
+    const content = document.createElement("div");
+    const title = document.createElement("div");
+    title.className = "slot-task";
+    title.textContent = slot[1];
+    content.appendChild(title);
+    if(slot[2]) {
+      const note = document.createElement("div");
+      note.className = "slot-note";
+      note.textContent = slot[2];
+      content.appendChild(note);
+    }
+    row.append(time,content);
+    list.appendChild(row);
+  });
+}
+renderSchedule();
+
+/* TAB NAVIGATION */
+document.querySelectorAll(".tab").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+/* STORAGE HELPERS */
+function readStorage(key,fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch(e) { return fallback; }
+}
+function writeStorage(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+    return true;
+  } catch(e) {
+    alert("không thể lưu dữ liệu. hãy kiểm tra dung lượng trình duyệt.");
+    return false;
+  }
+}
+function todayString() {
+  const d = new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+/* DAILY TRACKER */
+const dailyDate = document.getElementById("dailyDate");
+dailyDate.value = todayString();
+const dailyFields = ["sleepNote","mealNote","studyNote","sportNote","moodNote","extraNote"];
+const habitInputs = [...document.querySelectorAll("[data-habit]")];
+
+function getDailyStore() {
+  const data = readStorage(STORAGE_DAILY,{});
+  return data && typeof data==="object" && !Array.isArray(data) ? data : {};
+}
+function loadDaily() {
+  const store = getDailyStore();
+  const entry = store[dailyDate.value] || {};
+  const habits = entry.habits || {};
+  habitInputs.forEach(input=>input.checked=!!habits[input.dataset.habit]);
+  dailyFields.forEach(id=>document.getElementById(id).value=entry[id]||"");
+  updateProgress();
+  document.getElementById("dailySaved").textContent="";
+}
+function saveDaily() {
+  const store = getDailyStore();
+  const entry = {habits:{}};
+  habitInputs.forEach(input=>entry.habits[input.dataset.habit]=input.checked);
+  dailyFields.forEach(id=>entry[id]=document.getElementById(id).value);
+  store[dailyDate.value]=entry;
+  if(writeStorage(STORAGE_DAILY,store)) {
+    document.getElementById("dailySaved").textContent="✓ đã lưu";
+  }
+  updateProgress();
+}
+function updateProgress() {
+  const done=habitInputs.filter(i=>i.checked).length;
+  const percent=Math.round(done/habitInputs.length*100);
+  document.getElementById("dailyProgress").style.width=percent+"%";
+  document.getElementById("progressLabel").textContent=done+"/"+habitInputs.length+" hoàn thành · "+percent+"%";
+}
+dailyDate.addEventListener("change",loadDaily);
+habitInputs.forEach(input=>input.addEventListener("change",saveDaily));
+dailyFields.forEach(id=>document.getElementById(id).addEventListener("change",saveDaily));
+document.getElementById("saveDaily").addEventListener("click",saveDaily);
+loadDaily();
+
+/* HEIGHT TRACKER */
+function getHeightStore() {
+  const data=readStorage(STORAGE_HEIGHT,[]);
+  if(Array.isArray(data)) return data;
+  if(data && typeof data==="object") {
+    if(Array.isArray(data.history)) return data.history;
+    if(Array.isArray(data.heights)) return data.heights;
+  }
+  return [];
+}
+let heights=getHeightStore();
+document.getElementById("heightDate").value=todayString();
+
+function renderHeights() {
+  const history=document.getElementById("heightHistory");
+  const sorted=[...heights].sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  if(!sorted.length) {
+    history.className="empty";
+    history.textContent="chưa có dữ liệu. hãy thêm lần đo đầu tiên nhé.";
+    document.getElementById("latestHeight").textContent="-- cm";
+    return;
+  }
+  history.className="";
+  history.innerHTML="";
+  const latest=sorted[0];
+  document.getElementById("latestHeight").textContent=Number(latest.height).toFixed(1)+" cm";
+  sorted.forEach(item=>{
+    const row=document.createElement("div");
+    row.className="history-item";
+    const info=document.createElement("div");
+    const date=document.createElement("div");
+    date.className="history-date";
+    date.textContent=item.date||"không rõ ngày";
+    const height=document.createElement("div");
+    height.className="history-height";
+    height.textContent=Number(item.height).toFixed(1)+" cm";
+    info.append(date,height);
+    const del=document.createElement("button");
+    del.className="delete-btn";
+    del.textContent="xóa";
+    del.addEventListener("click",()=>{
+      if(confirm("xóa số đo này?")) {
+        heights=heights.filter(h=>h.id!==item.id);
+        writeStorage(STORAGE_HEIGHT,heights);
+        renderHeights();
+      }
+    });
+    row.append(info,del);
+    history.appendChild(row);
+  });
+}
+document.getElementById("saveHeight").addEventListener("click",()=>{
+  const date=document.getElementById("heightDate").value;
+  const value=parseFloat(document.getElementById("heightValue").value);
+  if(!date || !Number.isFinite(value) || value<50 || value>230) {
+    alert("hãy nhập ngày đo và chiều cao hợp lệ nhé.");
+    return;
+  }
+  heights.push({id:Date.now().toString(),date,height:value});
+  if(writeStorage(STORAGE_HEIGHT,heights)) {
+    document.getElementById("heightValue").value="";
+    renderHeights();
+    alert("đã lưu số đo!");
+  }
+});
+renderHeights();
+
+/* EXPORT AND IMPORT */
+document.getElementById("exportData").addEventListener("click",()=>{
+  const backup={
+    app:"Daily Growth Tracker",
+    version:1,
+    exportedAt:new Date().toISOString(),
+    daily:localStorage.getItem(STORAGE_DAILY),
+    heights:localStorage.getItem(STORAGE_HEIGHT)
+  };
+  const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="daily-growth-backup-"+todayString()+".json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+});
+document.getElementById("importButton").addEventListener("click",()=>{
+  document.getElementById("importFile").click();
+});
+document.getElementById("importFile").addEventListener("change",async e=>{
+  const file=e.target.files[0];
+  if(!file) return;
+  try {
+    const data=JSON.parse(await file.text());
+    if(!data || data.app!=="Daily Growth Tracker" || typeof data.daily!=="string" || typeof data.heights!=="string") {
+      throw new Error("invalid");
+    }
+    JSON.parse(data.daily);
+    JSON.parse(data.heights);
+    if(!confirm("khôi phục sẽ thay thế dữ liệu hiện tại trên thiết bị này. tiếp tục?")) return;
+    localStorage.setItem(STORAGE_DAILY,data.daily);
+    localStorage.setItem(STORAGE_HEIGHT,data.heights);
+    heights=getHeightStore();
+    loadDaily();
+    renderHeights();
+    alert("đã khôi phục dữ liệu!");
+  } catch(err) {
+    alert("tệp không hợp lệ hoặc bị lỗi.");
+  } finally {
+    e.target.value="";
+  }
+});
 </script>
-</body></html>
+</body>
+</html>
